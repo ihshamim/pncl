@@ -268,7 +268,7 @@ if($('filterPeople')){
   const query=e.target.value.trim().toLowerCase();
   let count=0;
   for(const person of people){
-   person.hidden=!person.lastElementChild.textContent.toLowerCase().includes(query);
+   person.hidden=!Array.from(person.lastElementChild.children,n=>n.textContent).join(' ').toLowerCase().includes(query);
    if(!person.hidden)count++;
   }
   $('count').textContent=count?count+' of '+people.length+' team members':'No matches. Try a different name or role.';

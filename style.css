@@ -67,7 +67,7 @@ dialog img:not(.detail){margin-bottom:16px}dialog pre{white-space:pre-wrap;overf
  article:nth-child(3n+2){animation-delay:60ms}article:nth-child(3n){animation-delay:120ms}
  dialog[open]::backdrop{animation:shade .2s ease-out}
  @keyframes shade{from{opacity:0}}
- @view-transition{navigation:auto}
+ @view-transition{navigation:none}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 }
 
@@ -382,3 +382,14 @@ header .brand img{flex:none}
 @media(max-width:370px){.brand{white-space:normal;line-height:1.04;font-size:14px;max-width:146px}header .brand img{width:29px}.toolset a{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.staff>div,.toolset a{animation:enterUnit .32s ease-out backwards}dialog[open]{animation:enterUnit .2s ease-out}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}html{scroll-behavior:auto!important}}
+/* Keep the header interactive while individual page sections enter. */
+@media(prefers-reduced-motion:no-preference){
+ .mast,.finderTop{animation:enterUnit .22s ease-out backwards}
+}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+html{scrollbar-gutter:stable}
+[data-theme=dark] #tiles button{background:#fafbf9;color:#123a34}
+[data-theme=dark] #directory a:hover,[data-theme=dark] #related a:hover{background:#23493f;color:#dcf896}
+[data-theme=dark] #brief form button.cta{background:#dcf896;color:#093b35}
+[data-theme=dark] .numbered .num,[data-theme=dark] .unitInfo li:before{color:#b7d6ca}
+#panel .row button{min-height:44px}
