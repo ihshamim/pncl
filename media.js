@@ -3,7 +3,7 @@ const photos = {
   "Factory Background": "https://static.wixstatic.com/media/nsplsh_677251685f785f765a4b4d~mv2_d_4896_3264_s_4_2.jpg",
   "Factory Interior": "https://static.wixstatic.com/media/11062b_952485dce28e4eac9e9f09d63fdc9ada~mv2.jpg",
   "LEED Certificate": "https://static.wixstatic.com/media/ba243e_d219cb4592f3406181f142cba7299622~mv2.jpg/v1/fill/w_315,h_201,al_c,lg_1,q_80,enc_avif,quality_auto/ba243e_d219cb4592f3406181f142cba7299622~mv2.jpg",
-  "Chest Printing": "https://static.wixstatic.com/media/ba243e_28550df3a9ce464e9dab6e5fcbca9459~mv2.jpeg/v1/crop/x_84,y_0,w_472,h_480/fill/w_300,h_305,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/640px-Auto_Printing_Machine.jpeg",
+  "Panel Printing": "https://static.wixstatic.com/media/ba243e_28550df3a9ce464e9dab6e5fcbca9459~mv2.jpeg/v1/crop/x_84,y_0,w_472,h_480/fill/w_300,h_305,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/640px-Auto_Printing_Machine.jpeg",
   "All Over Printing": "https://static.wixstatic.com/media/ba243e_8e965ce68823499cb52eadbc44a35c31~mv2.png/v1/fill/w_300,h_305,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Screenshot%202023-04-03%20at%2012_05_25%20am.png",
   "Embroidery": "https://static.wixstatic.com/media/ba243e_4aa8d6e802894acfa55e97fd0dc5b6d4~mv2.png/v1/fill/w_446,h_286,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Screenshot%202023-02-10%20at%2012_31_50%20am.png",
   "Garments": "https://static.wixstatic.com/media/nsplsh_78504a594c306c35496938~mv2_d_7952_5304_s_4_2.jpg",

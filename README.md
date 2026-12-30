@@ -1,27 +1,23 @@
 [![P.N. Composite](banner.svg)](https://ihshamim.github.io/PN-Composite/)
 
-[Website](https://ihshamim.github.io/PN-Composite/) · [Department directory](https://ihshamim.github.io/PN-Composite/capabilities.html) · [Responsive preview](https://ihshamim.github.io/PN-Composite/preview.html)
+[Website](https://ihshamim.github.io/PN-Composite/) · [All units](https://ihshamim.github.io/PN-Composite/capabilities.html) · [Responsive preview](https://ihshamim.github.io/PN-Composite/preview.html)
 
-## Departments
+## Seven units · Fourteen departments
 
-**Garment**  
-[Garments](https://ihshamim.github.io/PN-Composite/garments.html) · [Cutting](https://ihshamim.github.io/PN-Composite/cutting.html) · [Sewing](https://ihshamim.github.io/PN-Composite/sewing.html) · [Ironing](https://ihshamim.github.io/PN-Composite/ironing.html) · [Packing](https://ihshamim.github.io/PN-Composite/packing.html)
+| Unit | Departments or focus |
+| --- | --- |
+| [01 · Garments](https://ihshamim.github.io/PN-Composite/garments.html) | [Cutting](https://ihshamim.github.io/PN-Composite/cutting.html) · [Sewing](https://ihshamim.github.io/PN-Composite/sewing.html) · [Embroidery](https://ihshamim.github.io/PN-Composite/embroidery.html) · [Iron](https://ihshamim.github.io/PN-Composite/iron.html) · [Packing](https://ihshamim.github.io/PN-Composite/packing.html) |
+| [02 · Textile](https://ihshamim.github.io/PN-Composite/textile.html) | [Knitting](https://ihshamim.github.io/PN-Composite/knitting.html) · [Dyeing](https://ihshamim.github.io/PN-Composite/dyeing.html) · [Washing](https://ihshamim.github.io/PN-Composite/washing.html) · [Panel Printing](https://ihshamim.github.io/PN-Composite/panel-printing.html) · [AOP (All Over Printing)](https://ihshamim.github.io/PN-Composite/all-over-printing.html) |
+| [03 · Accessories](https://ihshamim.github.io/PN-Composite/accessories.html) | In-house manufacturing of trims, buttons, and sustainable packaging materials. |
+| [04 · Logistics](https://ihshamim.github.io/PN-Composite/logistics.html) | Seamless supply chain management and global delivery ensuring on-time shipments. |
+| [05 · Retail](https://ihshamim.github.io/PN-Composite/retail.html) | Direct-to-consumer fashion retail operations focusing on local and global markets. |
+| [06 · Design Unit](https://ihshamim.github.io/PN-Composite/design-unit.html) | [Panel Printing Design](https://ihshamim.github.io/PN-Composite/panel-printing-design.html) · [AOP Design](https://ihshamim.github.io/PN-Composite/aop-design.html) · [Embroidery Design](https://ihshamim.github.io/PN-Composite/embroidery-design.html) · [Fashion Design](https://ihshamim.github.io/PN-Composite/fashion-design.html) |
+| [07 · Spinning](https://ihshamim.github.io/PN-Composite/spinning.html) | Prepare yarn for knitting from selected fibres. |
 
-**Fabric**  
-[Textile](https://ihshamim.github.io/PN-Composite/textile.html) · [Knitting](https://ihshamim.github.io/PN-Composite/knitting.html) · [Dyeing](https://ihshamim.github.io/PN-Composite/dyeing.html) · [Washing](https://ihshamim.github.io/PN-Composite/washing.html) · [Finishing](https://ihshamim.github.io/PN-Composite/finishing.html)
+## Maintenance
 
-**Decoration**  
-[Chest Printing](https://ihshamim.github.io/PN-Composite/chest-printing.html) · [All Over Printing](https://ihshamim.github.io/PN-Composite/all-over-printing.html) · [Embroidery](https://ihshamim.github.io/PN-Composite/embroidery.html)
+Edit [departments.js](departments.js) for unit order, department relationships, capacities and enquiry prompts. Keep page titles and fallback copy aligned. The older printing, ironing, finishing and innovation URLs redirect to their current destinations.
 
-**Support**  
-[Accessories](https://ihshamim.github.io/PN-Composite/accessories.html) · [Logistics](https://ihshamim.github.io/PN-Composite/logistics.html) · [Retail](https://ihshamim.github.io/PN-Composite/retail.html) · [Innovation](https://ihshamim.github.io/PN-Composite/innovation.html)
-
-## Updating the directory
-
-Edit [departments.js](departments.js) to change summaries, capacities, related links and brief requirements. Each department has a matching HTML file for direct links and a fallback description. Keep its page title and fallback in sync. Preserve the first nine entries in order for legacy bookmarks.
-
-The buyer brief is prepared locally. Visitors copy or download it and send it themselves. Contact and capacity information comes from [P.N. Composite](https://www.pncomposite.net/), including the [garment](https://www.pncomposite.net/garments) and [textile](https://www.pncomposite.net/textile) pages.
-
-Use `python3 -m http.server 8080` for local preview. GitHub Pages publishes the root of main.
+Buyers can review and export a brief locally. They send it themselves. Published capacity figures are available on the company’s [garment](https://www.pncomposite.net/garments) and [textile](https://www.pncomposite.net/textile) pages.
 
 Designed and developed by [IH Shamim](https://github.com/ihshamim).

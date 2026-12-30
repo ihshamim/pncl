@@ -55,14 +55,25 @@ function tabs(id,names,render){
  return buttons;
 }
 const params=new URLSearchParams(location.search);
+const units=departments.filter(d=>!d.parent);
+const lookup=id=>departments.find(d=>d.id===id);
+const legacyServices={'Chest Printing':'Panel Printing','Ironing':'Iron','All Over Printing':'AOP (All Over Printing)'};
+const requested=params.get('service');
+const serviceName=legacyServices[requested]||requested;
 const route=d=>d.id+'.html';
 const briefLink=d=>d.contact?'contact.html':'brief.html?service='+encodeURIComponent(d.name);
-const matches=(d,q)=>[d.name,d.tags,d.summary,d.group].join(' ').toLowerCase().includes(q.trim().toLowerCase());
+const matches=(d,q)=>[d.name,d.tags,d.summary,d.id].join(' ').toLowerCase().includes(q.trim().toLowerCase());
 const deptLink=d=>'<a href="'+route(d)+'"><span>'+d.name+'</span><span aria-hidden="true">↗</span></a>';
 if($('service')){
  const service=$('service');
- departments.filter(d=>!d.contact).forEach(d=>service.add(new Option(d.name,d.name)));
- const initial=departments.find(d=>!d.contact&&d.name===params.get('service'));
+ units.forEach(u=>{
+  if(u.contact)return;
+  const group=document.createElement('optgroup');
+  group.label='Unit '+u.number+' · '+u.name;
+  [u,...u.children.map(lookup)].forEach(d=>group.append(new Option(d.name,d.name)));
+  service.append(group);
+ });
+ const initial=departments.find(d=>!d.contact&&d.name===serviceName);
  if(initial)service.value=initial.name;
  const hint=()=>{
   const d=departments.find(d=>d.name===service.value);
@@ -71,39 +82,64 @@ if($('service')){
  };
  service.onchange=hint;service.form.addEventListener('reset',()=>setTimeout(hint));hint();
 }
+const titleLink=d=>'<a class="numbered" href="'+route(d)+'"><span class="num">'+d.number+'</span><span>'+d.name+'</span><span aria-hidden="true">↗</span></a>';
 if($('deptList')){
- const groups=['Garment','Fabric','Decoration','Support'];
- const labels=['Garments','Textiles','Print & embroidery','Other units'];
  const query=$('deptQuery'),list=$('deptList');
- let active='All';
+ let active=0;
  function render(){
   list.replaceChildren();
-  groups.forEach((group,i)=>{
-   const found=departments.filter(d=>(active==='All'||group===active)&&d.group===group&&matches(d,query.value));
-   if(!found.length)return;
-   const box=document.createElement('div');
-   box.innerHTML='<h2>'+labels[i]+'</h2>'+found.map(deptLink).join('');
-   list.append(box);
+  const term=query.value.trim();
+  units.forEach(u=>{
+   if(active&&u!==units[active-1])return;
+   const kids=u.children.map(lookup);
+   const visible=matches(u,term)?kids:kids.filter(d=>matches(d,term));
+   if(!matches(u,term)&&!visible.length)return;
+   const card=document.createElement('div');
+   card.className='unitCard u'+u.number;
+   card.style.setProperty('--delay',list.childElementCount*45+'ms');
+   card.innerHTML='<a class="unitCover" href="'+route(u)+'"><img loading="lazy" alt="" src="'+photos[u.photo||u.name]+'"><span class="tag">Unit '+u.number+'</span><span class="go" aria-hidden="true">↗</span><h2>'+u.name+'</h2></a><p>'+u.summary+'</p>'+
+    (visible.length?'<div class="children">'+visible.map(titleLink).join('')+'</div>':'');
+   list.append(card);
   });
-  if(!list.children.length)list.innerHTML='<p>No matches. Try another search or <button id="clearDept">reset filters</button>.</p>';
-  if($('clearDept'))$('clearDept').onclick=()=>{query.value='';$('tabs').firstChild.click();query.focus()};
+  if(!list.children.length){
+   list.innerHTML='<p>No matching units. <button id="clearDept">Clear filters</button></p>';
+   $('clearDept').onclick=()=>{query.value='';$('tabs').firstChild.click();query.focus()};
+  }
  }
- tabs('tabs',['All',...labels],i=>{active=i?groups[i-1]:'All';render()});
- query.oninput=render;
- query.onkeydown=e=>{if(e.key==='Enter')list.querySelector('a')?.click()};
+ tabs('tabs',['All units',...units.map(u=>u.name)],i=>{active=i;render()});
+ query.oninput=()=>{if(active)$('tabs').firstChild.click();else render()};
+ query.onkeydown=e=>{
+  if(e.key!=='Enter')return;
+  const term=query.value.trim().toLowerCase();
+  const exact=departments.find(d=>d.name.toLowerCase()===term||d.id===term);
+  const link=exact&&list.querySelector('a[href="'+route(exact)+'"]');
+  (link||list.querySelector('.children a')||list.querySelector('a'))?.click();
+ };
  const old=location.hash.match(/^#unit([0-8])$/);
- if(old)location.replace(route(departments[+old[1]]));
+ if(old)location.replace(['panel-printing','all-over-printing','embroidery','garments','textile','accessories','logistics','retail','design-unit'][+old[1]]+'.html');
 }
-const unit=departments.find(d=>d.id===page);
+const unit=lookup(page);
 if(unit){
- const related=unit.children?unit.children.map(id=>departments.find(d=>d.id===id)):departments.filter(d=>d!==unit&&d.group===unit.group);
- $('deptMain').innerHTML='<div class="unitPhoto"><img alt="" src="'+photos[unit.photo||unit.name]+'"></div><div class="unitInfo"><a class="crumb" href="capabilities.html">← All departments</a><h1>'+unit.name+'</h1><p>'+unit.summary+'</p>'+
- (unit.metric?'<div class="metric">'+unit.metric+'</div>':'')+
- '<h2>What to include</h2><ul>'+unit.needs.map(n=>'<li>'+n+'</li>').join('')+'</ul><div class="row"><a class="cta" href="'+briefLink(unit)+'">'+(unit.contact?'Contact us':'Prepare a brief')+' →</a>'+
- (unit.external?'<a href="'+links[unit.external]+'">Department site ↗</a>':'<a href="mailto:info@pncomposite.com">Email us ↗</a>')+'</div></div>';
- $('related').innerHTML=related.map(deptLink).join('');
+ const parent=unit.parent?lookup(unit.parent):unit;
+ const home=unit.parent?route(parent):'capabilities.html';
+ const label='Unit '+parent.number+(unit.parent?' · '+parent.name:'');
+ const children=parent.children.map(lookup);
+ const related=children.length?children.filter(d=>d!==unit):units.filter(d=>d!==unit);
+ const photo='<div class="unitPhoto"><img alt="" src="'+photos[unit.photo||unit.name]+'"><span class="tag">'+label+'</span></div>';
+ const intro='<a class="crumb" href="'+home+'">← '+(unit.parent?parent.name:'All units')+'</a><h1>'+unit.name+'</h1><p>'+unit.summary+'</p>';
+ const metric=unit.metric?'<div class="metric">'+unit.metric+'</div>':'';
+ const info=unit.children?.length?'<div class="children">'+children.map(titleLink).join('')+'</div>':'<h2>What to include</h2><ul>'+unit.needs.map(n=>'<li>'+n+'</li>').join('')+'</ul>';
+ const actions='<div class="row"><a class="cta" href="'+briefLink(unit)+'">'+(unit.contact?'Contact us':'Prepare a brief')+' →</a>'+(unit.external?'<a href="'+links[unit.external]+'">Department site ↗</a>':'<a href="mailto:info@pncomposite.com">Email us ↗</a>')+'</div>';
+ $('deptMain').innerHTML=photo+'<div class="unitInfo">'+intro+metric+info+actions+'</div>';
+ $('relTitle').textContent=unit.parent?'More in '+parent.name:'Other units';
+ $('related').innerHTML=(unit.parent?related:units.filter(d=>d!==unit)).map(deptLink).join('');
  const jump=$('jump');
- departments.forEach(d=>jump.add(new Option(d.name,route(d),false,d===unit)));
+ units.forEach(u=>{
+  const group=document.createElement('optgroup');
+  group.label='Unit '+u.number;
+  [u,...u.children.map(lookup)].forEach(d=>group.append(new Option(d.name,route(d),false,d===unit)));
+  jump.append(group);
+ });
  jump.onchange=()=>location.assign(jump.value);
 }
 const directory=['PN ERP','Corporate website','Printing app','Printing website','YouTube','Google','LinkedIn','Facebook','Instagram'];
@@ -142,12 +178,12 @@ const galleries=tabs('groups',['Certifications','Memberships','Partners'],i=>{
 if(['1','2'].includes(params.get('group')))galleries[Number(params.get('group'))].click();
 }
 $('find').onclick=()=>{
- panel.innerHTML='<h3>Search the site</h3><input type="search" aria-label="Search" placeholder="Try dyeing, PDF or certificates"><div id="results"></div>';
+ panel.innerHTML='<h3>Search the site</h3><input type="search" aria-label="Search" placeholder="Try Panel Printing, AOP or Design"><div id="results"></div>';
  const input=panel.querySelector('input');
  input.oninput=()=>{
   const list=$('results');
   list.replaceChildren();
-  const entries=[...departments.map(d=>[d.name,'work',route(d),d.tags||'']),['People · Careers · CV · HR · Jobs · Training','people','people.html'],['Environment · Climate · Emissions · Water · Safety','environment','environment.html'],['Daily production capacity','work','capabilities.html#capacity'],['Company history','about'],['Email · phone · factory address','contact'],...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Department directory','work'],['Company profile · PDF','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),];
+  const entries=[...departments.map(d=>[d.name,'work',route(d),d.tags||'']),['People · Careers · CV · HR · Jobs · Training','people','people.html'],['Environment · Climate · Emissions · Water · Safety','environment','environment.html'],['Daily production capacity','work','capabilities.html#capacity'],['Company history','about'],['Email · phone · factory address','contact'],...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Units & departments','work'],['Company profile · PDF','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),];
   const term=input.value.trim().toLowerCase();
   if(term)entries.sort((a,b)=>Number(b[0].toLowerCase().startsWith(term))-Number(a[0].toLowerCase().startsWith(term)));
   entries.forEach(([name,id,action,extra])=>{
@@ -209,7 +245,7 @@ if($('switcher')){
   [['90,000','Cut panels','approx.'],['60,000','Basic garments','sewing'],['40,000','Casual garments','sewing'],['20,000','Fashion garments','sewing'],['100,000','Garments pressed','up to'],['1M','Embroidery stitches','39 heads']],
   [['40','Knit fabric','tons'],['40','Dyeing','tons'],['10–15k','Garments washed','pieces'],['30','Stenter finishing','tons']]
  ];
- tabs('switcher',['Garments','Textiles'],index=>{
+ tabs('switcher',['Garments','Textile'],index=>{
   $('figures').innerHTML=production[index].map(([v,label,unit])=>'<div><span>'+label+'</span><strong>'+v+'</strong><span>'+unit+'</span></div>').join('');
  });
 }

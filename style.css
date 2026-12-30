@@ -192,3 +192,99 @@ footer{padding-block:32px}
  #related a{padding:12px 16px}
 }
 @media(prefers-reduced-motion:no-preference){.unitInfo,.unitPhoto,#deptList>div{animation:rise .35s ease-out both}}
+
+/* Unit directory and shared editorial details */
+html{--paper:#f8f9f5;--ink:#093b35;--lime:#dcf896}
+header{background:#fafbf7f5;backdrop-filter:blur(18px);height:78px}
+nav a[aria-current]:after{background:#258264}
+.hero{padding-block:clamp(86px,13vh,145px) 115px}
+.hero #cover{width:55%;clip-path:ellipse(97% 92% at 100% 50%)}
+.hero h1{font-size:clamp(60px,6.55vw,108px)}
+.finder{padding-block:64px}
+.finderTop input{padding:15px 20px;border-radius:40px}
+#tabs{gap:8px;margin:28px 0}
+#tabs button{font-size:14px;padding:12px 17px;font-weight:500;border-color:#c7d6cc}
+#tabs button[aria-pressed=true]{background:#0b493e}
+#deptList{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;align-items:stretch}
+#deptList>div.unitCard{position:relative;grid-column:span 2;padding:0;display:flex;flex-direction:column;box-shadow:0 6px 18px #0a3e3310;border:1px solid #dbe5df;border-radius:22px;transition:transform .3s,box-shadow .3s}
+#deptList>div:is(.u01,.u02,.u06,.u07){grid-column:span 3}
+#deptList>div.unitCard:only-child{grid-column:1/-1;max-width:780px;width:100%}
+#deptList>p{grid-column:1/-1}
+#deptList .unitCover{height:clamp(175px,16vw,230px);position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:flex-start;padding:24px;background:#0b453d url(weave.svg) center/cover;color:white;overflow:hidden;border:none}
+.unitCover img,.unitCover:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.65,.25,1)}
+.unitCover:before{content:"";z-index:-1;background:linear-gradient(180deg,#021f206b,transparent 30%,#032821ed)}
+.tag{position:absolute;top:21px;left:22px;padding:7px 13px;background:var(--lime);color:var(--ink);border-radius:30px;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+#deptList .unitCover .go{position:absolute;top:18px;right:20px;border-radius:50%;background:#062e2b99;color:white;border:1px solid #ffffff80;width:40px;height:40px;display:grid;place-items:center;font-size:21px;transition:.32s}
+#deptList .unitCover h2{font:normal clamp(34px,3.3vw,54px)/1.06 Georgia;letter-spacing:-.045em;margin:0;padding:0;background:none}
+.unitCard p{font-size:16px;line-height:1.55;margin:0;padding:20px 24px;max-width:none}
+.children{padding:0 24px 18px}
+#deptList .numbered,.unitInfo .numbered{display:grid;grid-template-columns:24px 1fr 20px;gap:10px;align-items:center;border-top:1px solid #dfe7df;border-bottom:0;padding:13px 0;font-size:16px;line-height:1.35;font-weight:550}
+.numbered .num{font-size:12px;font-weight:500;color:#577b70;font-variant-numeric:tabular-nums}
+.numbered span:last-child{transition:transform .25s;color:#377e65}
+.unitInfo .children{padding:0;margin:18px 0}
+.unitInfo .numbered{padding:11px 0}
+#deptList .u07 .unitCover{flex:1;min-height:240px}
+#deptList .u07:only-child .unitCover{max-height:255px}
+#related{grid-template-columns:repeat(3,minmax(0,1fr))}
+#related a{gap:10px;padding:16px 18px;border:1px solid #d3e2d7;border-radius:14px}
+#related a:hover{background:var(--ink);color:white}
+#related a:hover span:last-child{color:var(--lime)}
+.unitPhoto:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px #042e2426;pointer-events:none}
+.unitInfo h1{font-size:clamp(42px,5vw,78px)}
+.unitInfo p{line-height:1.6}
+.mast,.apply,.capacity,footer{background-color:#063b34}
+.mast h1{font-size:clamp(40px,5.7vw,88px)}
+dialog{border-radius:24px;border:1px solid #dae4db}
+#results a{padding:14px 12px}
+#tiles button{box-shadow:0 5px 15px #08342c09}
+#tiles img{transition:transform .32s}
+input:focus,textarea:focus,select:focus{outline:2px solid #348f6e;outline-offset:2px}
+@media(hover:hover){
+ #deptList>div.unitCard:hover{transform:translateY(-4px);box-shadow:0 16px 34px #07332a19}
+ .unitCover:hover img,#tiles button:hover img{transform:scale(1.06)}
+ #deptList .unitCover:hover .go{background:var(--lime);color:var(--ink);transform:rotate(12deg)}
+ .numbered:hover span:last-child{transform:translate(3px,-3px)}
+ #deptList .numbered:hover,.unitInfo .numbered:hover{color:#237457}
+}
+@media(max-width:1140px){
+ header nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:22px var(--pad);box-shadow:0 20px 30px #071d1d18}
+ header nav.show{display:grid;max-height:76dvh;overflow:auto;gap:6px}
+ header nav a{padding:10px}
+ header #menu{display:block}
+}
+@media(max-width:940px){
+ #deptList>div.unitCard{grid-column:span 3}
+ #deptList>div.u07{grid-column:1/-1}
+ #deptList .u07 .unitCover{min-height:180px}
+ #related{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ header{height:66px}
+ .hero{padding-block:65px 100px}.hero #cover{width:100%;clip-path:none}.hero h1{font-size:11.7vw}
+ .finder{padding-block:36px}
+ #tabs{gap:6px;margin:18px 0 24px}
+ #tabs button{font-size:13px;padding:10px 13px;min-height:42px}
+ #deptList,#related{grid-template-columns:1fr;gap:16px}
+ #deptList>div.unitCard{grid-column:1/-1}
+ #deptList .unitCover{height:165px;padding:18px}
+ .unitCard p{padding:15px 18px}.children{padding:0 18px 12px}
+ .tag{left:16px;top:16px;font-size:11px}
+ #deptList .unitCover .go{width:35px;height:35px;top:14px;right:14px}
+ .unitInfo h1{font-size:clamp(35px,10.2vw,54px)}
+ .unitInfo p{margin-bottom:16px}
+ .mast h1{font-size:10.6vw}
+ .unitInfo .numbered{padding-block:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #deptList>div.unitCard{animation:enterUnit .52s cubic-bezier(.18,.75,.24,1) var(--delay) backwards}
+ .unitInfo .children a,#related a{animation:enterUnit .42s ease-out backwards}
+ .unitInfo .children a:nth-child(2),#related a:nth-child(2){animation-delay:.06s}
+ .unitInfo .children a:nth-child(3),#related a:nth-child(3){animation-delay:.12s}
+ .unitInfo .children a:nth-child(n+4),#related a:nth-child(n+4){animation-delay:.18s}
+ .tag{animation:enterUnit .55s ease-out .16s backwards}
+ .unitPhoto img,.mast img{animation:settlePhoto 1s ease-out}
+ .hero .row,.mast small{animation:enterUnit .48s .12s backwards}
+ @keyframes enterUnit{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+ @keyframes settlePhoto{from{transform:scale(1.045)}to{transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
