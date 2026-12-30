@@ -40,17 +40,6 @@ show(0);
 }
 const modal=document.querySelector('dialog'),panel=$('panel');
 modal.addEventListener('close',()=>panel.replaceChildren());
-const items=[
- ['Chest Printing','Placement prints for chest graphics, lettering and individual motifs.'],
- ['All Over Printing','Rotary and flatbed printing for repeat patterns across fabric.'],
- ['Embroidery','39 embroidery heads handle lettering, logos and textured motifs.'],
- ['Garments','CAD layout and automated spreading prepare fabric for cutting, sewing, pressing and packing.'],
- ['Textile','Knitting, dyeing and finishing, with screen, digital and sublimation printing.'],
- ['Accessories','Trims, buttons and packaging for finished garments.'],
- ['Logistics','Shipment planning and international delivery.'],
- ['Retail','Fashion retail for local and international customers.'],
- ['Innovation','Future projects in renewable energy, circular fashion and automation.']
-];
 function tabs(id,names,render){
  const buttons=names.map((name,i)=>{
   const b=document.createElement('button');
@@ -66,43 +55,56 @@ function tabs(id,names,render){
  return buttons;
 }
 const params=new URLSearchParams(location.search);
-if($('service'))items.slice(0,7).forEach(([name])=>$('service').add(new Option(name,name)));
-if($('service')&&items.slice(0,7).some(([s])=>s===params.get('service')))$('service').value=params.get('service');
-function orderLink(j){return 'brief.html?service='+encodeURIComponent(items[j][0])}
-function detail(j){
- const [name,desc]=items[j];
- const advice=['Print position, artwork dimensions and number of colours','Repeat dimensions, fabric width and pattern colours','Thread colours, motif dimensions and placement','Size breakdown, fabric weight and measurements','Fibre composition, knit structure and dye shade','Trim sizes, materials and packaging quantities','Destination, carton count and preferred shipping window','Market, product range and expected launch date','Research area and proposed collaboration'];
- panel.innerHTML='<img class="detail" alt="" src="'+photos[name]+'"><h3>'+name+'</h3><p>'+desc+'</p><b>What to include in your enquiry</b><p>'+advice[j]+'.</p><a class="cta" href="'+(j<7?orderLink(j):'contact.html')+'">'+(j<7?'Prepare brief':'Contact us')+' →</a>';
- modal.showModal();
+const route=d=>d.id+'.html';
+const briefLink=d=>d.contact?'contact.html':'brief.html?service='+encodeURIComponent(d.name);
+const matches=(d,q)=>[d.name,d.tags,d.summary,d.group].join(' ').toLowerCase().includes(q.trim().toLowerCase());
+const deptLink=d=>'<a href="'+route(d)+'"><span>'+d.name+'</span><span aria-hidden="true">↗</span></a>';
+if($('service')){
+ const service=$('service');
+ departments.filter(d=>!d.contact).forEach(d=>service.add(new Option(d.name,d.name)));
+ const initial=departments.find(d=>!d.contact&&d.name===params.get('service'));
+ if(initial)service.value=initial.name;
+ const hint=()=>{
+  const d=departments.find(d=>d.name===service.value);
+  $('hint').textContent=d.needs.join(' · ');
+  document.querySelector('textarea').placeholder='Add specifications for '+d.name;
+ };
+ service.onchange=hint;service.form.addEventListener('reset',()=>setTimeout(hint));hint();
 }
-if($('cards')){
-const filters=tabs('tabs',['Specialist departments','Business units','All'],i=>{
- $('cards').replaceChildren();
- items.forEach(([name,desc],j)=>{
-  if(i===0&&j>=3||i===1&&j<3)return;
-  const card=document.createElement('article');
-  card.id='unit'+j;
-  card.innerHTML='<img loading="lazy" alt="" src="'+photos[name]+'"><div><small>0'+(j+1)+'</small><h3>'+name+'</h3><p>'+desc+'</p></div>';
-  const box=card.lastChild;
-  const more=document.createElement('button');
-  more.textContent='View details +';
-  more.onclick=()=>detail(j);
-  box.append(more);
-  if(j<7){
-   const b=document.createElement('button');
-   b.textContent='Plan order →';
-   b.onclick=()=>{location.href=orderLink(j)};
-   box.append(b);
-  }
-  if(j<3)box.insertAdjacentHTML('beforeend','<a href="'+links[j+1]+'">Department ↗</a>');
-  $('cards').append(card);
- });
-});
-if(page==='capabilities'){
- filters[2].click();
- const target=$(location.hash.slice(1));
- if(target?.matches('article'))requestAnimationFrame(()=>target.scrollIntoView());
+if($('deptList')){
+ const groups=['Garment','Fabric','Decoration','Support'];
+ const labels=['Garments','Textiles','Print & embroidery','Other units'];
+ const query=$('deptQuery'),list=$('deptList');
+ let active='All';
+ function render(){
+  list.replaceChildren();
+  groups.forEach((group,i)=>{
+   const found=departments.filter(d=>(active==='All'||group===active)&&d.group===group&&matches(d,query.value));
+   if(!found.length)return;
+   const box=document.createElement('div');
+   box.innerHTML='<h2>'+labels[i]+'</h2>'+found.map(deptLink).join('');
+   list.append(box);
+  });
+  if(!list.children.length)list.innerHTML='<p>No matches. Try another search or <button id="clearDept">reset filters</button>.</p>';
+  if($('clearDept'))$('clearDept').onclick=()=>{query.value='';$('tabs').firstChild.click();query.focus()};
+ }
+ tabs('tabs',['All',...labels],i=>{active=i?groups[i-1]:'All';render()});
+ query.oninput=render;
+ query.onkeydown=e=>{if(e.key==='Enter')list.querySelector('a')?.click()};
+ const old=location.hash.match(/^#unit([0-8])$/);
+ if(old)location.replace(route(departments[+old[1]]));
 }
+const unit=departments.find(d=>d.id===page);
+if(unit){
+ const related=unit.children?unit.children.map(id=>departments.find(d=>d.id===id)):departments.filter(d=>d!==unit&&d.group===unit.group);
+ $('deptMain').innerHTML='<div class="unitPhoto"><img alt="" src="'+photos[unit.photo||unit.name]+'"></div><div class="unitInfo"><a class="crumb" href="capabilities.html">← All departments</a><h1>'+unit.name+'</h1><p>'+unit.summary+'</p>'+
+ (unit.metric?'<div class="metric">'+unit.metric+'</div>':'')+
+ '<h2>What to include</h2><ul>'+unit.needs.map(n=>'<li>'+n+'</li>').join('')+'</ul><div class="row"><a class="cta" href="'+briefLink(unit)+'">'+(unit.contact?'Contact us':'Prepare a brief')+' →</a>'+
+ (unit.external?'<a href="'+links[unit.external]+'">Department site ↗</a>':'<a href="mailto:info@pncomposite.com">Email us ↗</a>')+'</div></div>';
+ $('related').innerHTML=related.map(deptLink).join('');
+ const jump=$('jump');
+ departments.forEach(d=>jump.add(new Option(d.name,route(d),false,d===unit)));
+ jump.onchange=()=>location.assign(jump.value);
 }
 const directory=['PN ERP','Corporate website','Printing app','Printing website','YouTube','Google','LinkedIn','Facebook','Instagram'];
 if($('directory'))directory.forEach((name,i)=>$('directory').insertAdjacentHTML('beforeend','<a href="'+links[[4,5,6,1,7,8,9,10,11][i]]+'">'+name+' ↗</a>'));
@@ -145,7 +147,9 @@ $('find').onclick=()=>{
  input.oninput=()=>{
   const list=$('results');
   list.replaceChildren();
-  const entries=[['People · Careers · CV · HR · Jobs · Training','people','people.html'],['Environment · Climate · Emissions · Water · Safety','environment','environment.html'],['Production capacity · Cutting · Sewing · Washing · Dyeing','work','capabilities.html#capacity'],['Vision & values · history','about'],['Email · phone · factory address','contact'],...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Production departments','work'],['Company profile · PDF','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),...items.map(([name,d],i)=>[name,'unit'+i,'capabilities.html#unit'+i,d])];
+  const entries=[...departments.map(d=>[d.name,'work',route(d),d.tags||'']),['People · Careers · CV · HR · Jobs · Training','people','people.html'],['Environment · Climate · Emissions · Water · Safety','environment','environment.html'],['Daily production capacity','work','capabilities.html#capacity'],['Company history','about'],['Email · phone · factory address','contact'],...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Department directory','work'],['Company profile · PDF','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),];
+  const term=input.value.trim().toLowerCase();
+  if(term)entries.sort((a,b)=>Number(b[0].toLowerCase().startsWith(term))-Number(a[0].toLowerCase().startsWith(term)));
   entries.forEach(([name,id,action,extra])=>{
    if(!(name+' '+(extra||'')).toLowerCase().includes(input.value.trim().toLowerCase()))return;
    const a=document.createElement('a');
