@@ -55,7 +55,7 @@ const photos = {
   "Full View": ""
 };
 const links = [
-  "https://www.pncomposite.net/_files/ugd/ba243e_525ef220411e428bbd8b0f7ace977f82.pdf",
+  "https://a06949fd-4d14-41b1-99d6-af121b402a96.filesusr.com/ugd/691f33_66f2b1e4012a40188150c3d54030bf83.pdf",
   "https://pncomposite-print.blogspot.com/",
   "https://pncomposite-aop.blogspot.com/",
   "https://pncomposite-emb.blogspot.com/",

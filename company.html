@@ -1,13 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P.N. Composite Ltd. | Our company</title>
 <meta name="description" content="Our company | Explore P.N. Composite’s knitwear production, printing, embroidery and textile operations in Gazipur, Bangladesh. Prepare a buyer brief and contact the Dhaka office.">
-<meta name="theme-color" content="#103d34"><link rel="stylesheet" href="style.css?v=5"><script defer src="media.js?v=5"></script><script defer src="departments.js?v=5"></script><script defer src="app.js?v=5"></script></head>
+<meta name="theme-color" content="#103d34"><script>
+(()=>{const key='pncl:theme',root=document.documentElement,os=matchMedia('(prefers-color-scheme:dark)');
+let saved;
+try{saved=localStorage.getItem(key)}catch{}
+function apply(v){
+ saved=v;
+ const dark=v==='dark'||(v!=='light'&&os.matches);
+ root.dataset.theme=dark?'dark':'light';
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#0b1918':'#f8f9f5');
+ const b=document.getElementById('theme');
+ if(b){b.setAttribute('aria-pressed',String(dark));b.title=dark?'Switch to light theme':'Switch to dark theme'}
+}
+apply(saved);
+addEventListener('DOMContentLoaded',()=>{apply(saved);document.getElementById('theme').onclick=()=>{
+ apply(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem(key,saved)}catch{}
+}});
+addEventListener('storage',e=>{if(e.key===key)apply(e.newValue)});
+addEventListener('pageshow',()=>{try{apply(localStorage.getItem(key))}catch{}});
+os.addEventListener?.('change',()=>apply(saved));
+})();
+</script><link rel="stylesheet" href="style.css?v=6"><script defer src="media.js?v=6"></script><script defer src="departments.js?v=6"></script><script defer src="app.js?v=6"></script></head>
 <body id="home" data-page="company">
 <a class="skip" href="#content">Skip to content</a><header><a class="brand" href="./"><img id="logo" alt="">P.N. Composite Ltd.</a>
 <nav id="nav"><a href="capabilities.html">Units &amp; departments</a><a aria-current="page" href="company.html">Company</a><a href="credentials.html">Credentials</a><a href="people.html">Careers</a><a href="contact.html">Contact</a><a href="brief.html">Start a project</a></nav>
-<button id="find" aria-label="Search site"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M14 14L20 20"/></svg></button>
+<button id="theme" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.5 14.1A9 9 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><button id="find" aria-label="Search site"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M14 14L20 20"/></svg></button>
 <a href="brief.html" class="cta top">Start a project ↗</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></header>
-<main id="content"><div class="mast"><img data-photo="Factory Interior" alt=""><small><a href="./">Home</a> / Our company</small><h1>Our company</h1></div><section id="about" class="split"><div class="frame"><img id="mill" alt="Factory interior" loading="lazy"></div><div><h2>Inside the mill</h2><p>P.N. Composite Ltd. is a privately owned textile manufacturer in Bangladesh. Our teams handle fabric development, garment construction and finishing within one production network.</p><p>Founded in 2004, the company entered its third generation in 2026. Its customers include activewear, fashion and corporate apparel brands.</p><a class="cta" id="pdf">Company profile · PDF ↗</a> <a class="source" href="https://www.pncomposite.net/about-3" rel="noopener" target="_blank">Company history ↗</a> <a class="source" href="environment.html">Environment →</a></div></section>
+<main id="content"><div class="mast"><img data-photo="Factory Interior" alt=""><small><a href="./">Home</a> / Our company</small><h1>Our company</h1></div><section id="about" class="split"><div class="frame"><img id="mill" alt="Factory interior" loading="lazy"></div><div><h2>Inside the mill</h2><p>P.N. Composite Ltd. is a privately owned textile manufacturer in Bangladesh. Our teams handle fabric development, garment construction and finishing within one production network.</p><p>Founded in 2004, the company entered its third generation in 2026. Its customers include activewear, fashion and corporate apparel brands.</p><a class="cta" id="pdf" href="https://a06949fd-4d14-41b1-99d6-af121b402a96.filesusr.com/ugd/691f33_66f2b1e4012a40188150c3d54030bf83.pdf" target="_blank" rel="noopener">Company profile · PDF ↗</a> <a class="source film" href="https://youtu.be/Ag5s9yOeOrU?si=3OvSLBfh9fTj713p" target="_blank" rel="noopener">Watch company film ↗</a> <a class="source" href="https://www.pncomposite.net/about-3" rel="noopener" target="_blank">Company history ↗</a> <a class="source" href="environment.html">Environment →</a></div></section>
 <section class="steps"><small>Production sequence</small><h2>How we make knitwear</h2><div class="flow"><div><b>01</b><h3>Knitting</h3><p>Yarn becomes fabric with the chosen structure and weight.</p></div><div><b>02</b><h3>Dyeing</h3><p>Fabric takes on the colour specified for the collection.</p></div><div><b>03</b><h3>Decoration</h3><p>Panel printing, AOP and embroidery add detail.</p></div><div><b>04</b><h3>Finishing</h3><p>Garments are sewn, pressed and packed for shipment.</p></div></div></section></main><footer id="contact"><div class="base"><b>P.N. Composite Ltd.</b><a href="mailto:info@pncomposite.com">info@pncomposite.com</a><span id="clock"></span></div><div class="base"><div class="footnav"><a href="environment.html">Environment</a><a href="people.html">Careers</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div><span>© 2026 · Developed by <a href="https://ihshamim.blogspot.com/">IH Shamim</a></span><a href="#home">Back to top ↑</a></div></footer>
 <dialog aria-label="Search and preview"><button id="close" aria-label="Close">×</button><div id="panel"></div></dialog>
 </body></html>

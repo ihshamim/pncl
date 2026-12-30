@@ -1,7 +1,27 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Responsive preview | P.N. Composite</title>
-<style>body{margin:0;background:#dfe8df;color:#133a32;font:16px Arial}header{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px}select{font:inherit;padding:8px;border-radius:12px}iframe{display:block;height:calc(100dvh - 96px);margin:auto;border:5px solid #173830;border-radius:18px;background:white}</style>
-<header><label>Viewport <select id="width"><option>320</option><option selected>390</option><option>768</option><option>1024</option><option>1440</option></select> px</label><label>Page <select id="route"><option value="index">Home</option><option>company</option><option>capabilities</option><option>credentials</option><option>resources</option><option>brief</option><option>environment</option><option>people</option><option>contact</option><option value="garments">Garments</option><option value="cutting">Cutting</option><option value="sewing">Sewing</option><option value="embroidery">Embroidery</option><option value="iron">Iron</option><option value="packing">Packing</option><option value="textile">Textile</option><option value="knitting">Knitting</option><option value="dyeing">Dyeing</option><option value="washing">Washing</option><option value="panel-printing">Panel Printing</option><option value="all-over-printing">AOP (All Over Printing)</option><option value="accessories">Accessories</option><option value="logistics">Logistics</option><option value="retail">Retail</option><option value="design-unit">Design Unit</option><option value="panel-printing-design">Panel Printing Design</option><option value="aop-design">AOP Design</option><option value="embroidery-design">Embroidery Design</option><option value="fashion-design">Fashion Design</option><option value="spinning">Spinning</option></select></label><output></output></header>
-<iframe title="Responsive website" width="390" src="index.html"></iframe>
+<script>
+(()=>{const key='pncl:theme',root=document.documentElement,os=matchMedia('(prefers-color-scheme:dark)');
+let saved;
+try{saved=localStorage.getItem(key)}catch{}
+function apply(v){
+ saved=v;
+ const dark=v==='dark'||(v!=='light'&&os.matches);
+ root.dataset.theme=dark?'dark':'light';
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#0b1918':'#f8f9f5');
+ const b=document.getElementById('theme');
+ if(b){b.setAttribute('aria-pressed',String(dark));b.title=dark?'Switch to light theme':'Switch to dark theme'}
+}
+apply(saved);
+addEventListener('DOMContentLoaded',()=>{apply(saved);document.getElementById('theme').onclick=()=>{
+ apply(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem(key,saved)}catch{}
+}});
+addEventListener('storage',e=>{if(e.key===key)apply(e.newValue)});
+addEventListener('pageshow',()=>{try{apply(localStorage.getItem(key))}catch{}});
+os.addEventListener?.('change',()=>apply(saved));
+})();
+</script><style>html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#0b1918;color:#ecfaf6}#theme{background:none;color:inherit;border:1px solid;border-radius:50%;width:40px;height:40px}html[data-theme=dark] .moon,html[data-theme=light] .sun{display:none}body{margin:0;background:#dfe8df;color:#133a32;font:16px Arial}header{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px}select{font:inherit;padding:8px;border-radius:12px}iframe{display:block;height:calc(100dvh - 96px);margin:auto;border:5px solid #173830;border-radius:18px;background:white}</style>
+<header><button id="theme" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.5 14.1A9 9 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><label>Viewport <select id="width"><option>320</option><option selected>390</option><option>768</option><option>1024</option><option>1440</option></select> px</label><label>Page <select id="route"><option value="index">Home</option><option>company</option><option>capabilities</option><option>credentials</option><option>resources</option><option>brief</option><option>environment</option><option>people</option><option>contact</option><option value="garments">Garments</option><option value="cutting">Cutting</option><option value="sewing">Sewing</option><option value="embroidery">Embroidery</option><option value="iron">Iron</option><option value="packing">Packing</option><option value="textile">Textile</option><option value="knitting">Knitting</option><option value="dyeing">Dyeing</option><option value="washing">Washing</option><option value="panel-printing">Panel Printing</option><option value="all-over-printing">AOP (All Over Printing)</option><option value="accessories">Accessories</option><option value="logistics">Logistics</option><option value="retail">Retail</option><option value="design-unit">Design Unit</option><option value="panel-printing-design">Panel Printing Design</option><option value="aop-design">AOP Design</option><option value="embroidery-design">Embroidery Design</option><option value="fashion-design">Fashion Design</option><option value="spinning">Spinning</option></select></label><output></output></header>
+<div style="overflow:auto"><iframe title="Responsive website" width="390" src="index.html"></iframe></div>
 <script>
 const frame=document.querySelector('iframe'),size=document.querySelector('#width'),route=document.querySelector('#route');
 size.onchange=()=>frame.width=size.value;

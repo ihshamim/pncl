@@ -1,11 +1,31 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AOP (All Over Printing) | P.N. Composite Ltd.</title>
 <meta name="description" content="Repeat a pattern across the fabric using rotary or flatbed printing.">
-<meta name="theme-color" content="#103d34"><link rel="stylesheet" href="style.css?v=5"><script defer src="media.js?v=5"></script><script defer src="departments.js?v=5"></script><script defer src="app.js?v=5"></script></head>
+<meta name="theme-color" content="#103d34"><script>
+(()=>{const key='pncl:theme',root=document.documentElement,os=matchMedia('(prefers-color-scheme:dark)');
+let saved;
+try{saved=localStorage.getItem(key)}catch{}
+function apply(v){
+ saved=v;
+ const dark=v==='dark'||(v!=='light'&&os.matches);
+ root.dataset.theme=dark?'dark':'light';
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#0b1918':'#f8f9f5');
+ const b=document.getElementById('theme');
+ if(b){b.setAttribute('aria-pressed',String(dark));b.title=dark?'Switch to light theme':'Switch to dark theme'}
+}
+apply(saved);
+addEventListener('DOMContentLoaded',()=>{apply(saved);document.getElementById('theme').onclick=()=>{
+ apply(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem(key,saved)}catch{}
+}});
+addEventListener('storage',e=>{if(e.key===key)apply(e.newValue)});
+addEventListener('pageshow',()=>{try{apply(localStorage.getItem(key))}catch{}});
+os.addEventListener?.('change',()=>apply(saved));
+})();
+</script><link rel="stylesheet" href="style.css?v=6"><script defer src="media.js?v=6"></script><script defer src="departments.js?v=6"></script><script defer src="app.js?v=6"></script></head>
 <body id="home" data-page="all-over-printing">
 <a class="skip" href="#content">Skip to content</a><header><a class="brand" href="./"><img id="logo" alt="">P.N. Composite Ltd.</a>
 <nav id="nav"><a aria-current="location" href="capabilities.html">Units &amp; departments</a><a href="company.html">Company</a><a href="credentials.html">Credentials</a><a href="people.html">Careers</a><a href="contact.html">Contact</a><a href="brief.html">Start a project</a></nav>
-<button id="find" aria-label="Search site"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M14 14L20 20"/></svg></button>
+<button id="theme" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.5 14.1A9 9 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><button id="find" aria-label="Search site"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M14 14L20 20"/></svg></button>
 <a href="brief.html" class="cta top">Start a project ↗</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></header>
 <main id="content"><section id="deptMain"><h1>AOP (All Over Printing)</h1><p>Repeat a pattern across the fabric using rotary or flatbed printing.</p><a href="capabilities.html">All units</a></section>
 <section class="siblings"><div class="finderTop"><h2 id="relTitle">Departments</h2><select id="jump" aria-label="Switch unit or department"></select></div><div id="related"></div></section></main><footer id="contact"><div class="base"><b>P.N. Composite Ltd.</b><a href="mailto:info@pncomposite.com">info@pncomposite.com</a><span id="clock"></span></div><div class="base"><div class="footnav"><a href="environment.html">Environment</a><a href="people.html">Careers</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div><span>© 2026 · Developed by <a href="https://ihshamim.blogspot.com/">IH Shamim</a></span><a href="#home">Back to top ↑</a></div></footer>

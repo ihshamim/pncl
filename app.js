@@ -16,7 +16,7 @@ document.addEventListener('error',e=>{
 $('logo').src=photos['P.N. Composite Logo'];
 document.querySelectorAll('[data-photo]').forEach(i=>i.src=photos[i.dataset.photo]);
 if($('mill'))$('mill').src=photos['Factory Interior'];
-if($('pdf'))$('pdf').href=links[0];
+
 function toggle(open){
  $('menu').setAttribute('aria-expanded',open);
  $('nav').classList.toggle('show',open);
@@ -129,7 +129,7 @@ if(unit){
  const intro='<a class="crumb" href="'+home+'">← '+(unit.parent?parent.name:'All units')+'</a><h1>'+unit.name+'</h1><p>'+unit.summary+'</p>';
  const metric=unit.metric?'<div class="metric">'+unit.metric+'</div>':'';
  const info=unit.children?.length?'<div class="children">'+children.map(titleLink).join('')+'</div>':'<h2>What to include</h2><ul>'+unit.needs.map(n=>'<li>'+n+'</li>').join('')+'</ul>';
- const actions='<div class="row"><a class="cta" href="'+briefLink(unit)+'">'+(unit.contact?'Contact us':'Prepare a brief')+' →</a>'+(unit.external?'<a href="'+links[unit.external]+'">Department site ↗</a>':'<a href="mailto:info@pncomposite.com">Email us ↗</a>')+'</div>';
+ const actions=(page==='panel-printing'?'<div class="panelJump"><a href="#tools">Quick links ↓</a><a href="#team">Team ↓</a></div>':'')+'<div class="row"><a class="cta" href="'+briefLink(unit)+'">'+(unit.contact?'Contact us':'Prepare a brief')+' →</a>'+(unit.external?'<a href="'+links[unit.external]+'">Department site ↗</a>':'<a href="mailto:info@pncomposite.com">Email us ↗</a>')+'</div>';
  $('deptMain').innerHTML=photo+'<div class="unitInfo">'+intro+metric+info+actions+'</div>';
  $('relTitle').textContent=unit.parent?'More in '+parent.name:'Other units';
  $('related').innerHTML=(unit.parent?related:units.filter(d=>d!==unit)).map(deptLink).join('');
@@ -145,10 +145,14 @@ if(unit){
 const directory=['PN ERP','Corporate website','Printing app','Printing website','YouTube','Google','LinkedIn','Facebook','Instagram'];
 if($('directory'))directory.forEach((name,i)=>$('directory').insertAdjacentHTML('beforeend','<a href="'+links[[4,5,6,1,7,8,9,10,11][i]]+'">'+name+' ↗</a>'));
 $('close').onclick=()=>modal.close();
-modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onclick=e=>{
+ const r=modal.getBoundingClientRect();
+ if(e.target===modal&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))modal.close();
+};
 const groups=['Cert','Member','Logo'],labels=['Certification','Membership','Partner'];
 let group=0,keys=[],current=0;
 function view(index){
+ const reverse=document.activeElement?.id==='back';
  current=(index+keys.length)%keys.length;
  const src=photos[keys[current]],name=labels[group]+' '+(current+1)+' / '+keys.length;
  panel.innerHTML='<h3>'+name+'</h3><img alt="'+name+'" src="'+src+'"><div class="row"><button id="back">← Previous</button><button id="forward">Next →</button><a target="_blank" rel="noopener" href="'+src+'">Full size ↗</a><button id="share">Share</button></div><output role="status"></output>';
@@ -161,7 +165,7 @@ function view(index){
   }catch(e){if(e.name!=='AbortError')panel.lastChild.textContent='Use Full size to copy the image URL.'}
  };
  if(!modal.open)modal.showModal();
- else $('forward').focus({preventScroll:true});
+ else $(reverse?'back':'forward').focus({preventScroll:true});
 }
 if($('tiles')){
 const galleries=tabs('groups',['Certifications','Memberships','Partners'],i=>{
@@ -183,7 +187,7 @@ $('find').onclick=()=>{
  input.oninput=()=>{
   const list=$('results');
   list.replaceChildren();
-  const entries=[...departments.map(d=>[d.name,'work',route(d),d.tags||'']),['People · Careers · CV · HR · Jobs · Training','people','people.html'],['Environment · Climate · Emissions · Water · Safety','environment','environment.html'],['Daily production capacity','work','capabilities.html#capacity'],['Company history','about'],['Email · phone · factory address','contact'],...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Units & departments','work'],['Company profile · PDF','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),];
+  const entries=[['Panel Printing Team','work','panel-printing.html#team'],['Panel Printing quick links · PN ERP · D-Production · M-Production · D-Flim Bill','work','panel-printing.html#tools'],['Company video · film','about','company.html#pdf'],...departments.map(d=>[d.name,'work',route(d),d.tags||'']),['People · Careers · CV · HR · Jobs · Training','people','people.html'],['Environment · Climate · Emissions · Water · Safety','environment','environment.html'],['Daily production capacity','work','capabilities.html#capacity'],['Company history','about'],['Email · phone · factory address','contact'],...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Units & departments','work'],['Company profile · PDF','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),];
   const term=input.value.trim().toLowerCase();
   if(term)entries.sort((a,b)=>Number(b[0].toLowerCase().startsWith(term))-Number(a[0].toLowerCase().startsWith(term)));
   entries.forEach(([name,id,action,extra])=>{
@@ -257,3 +261,21 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObser
  }));
  document.querySelectorAll('.columns>*,.stats>div,.ring,.flow>div').forEach(el=>reveal.observe(el));
 }
+
+if($('filterPeople')){
+ const people=Array.from(document.querySelectorAll('.staff>div'));
+ $('filterPeople').oninput=e=>{
+  const query=e.target.value.trim().toLowerCase();
+  let count=0;
+  for(const person of people){
+   person.hidden=!person.lastElementChild.textContent.toLowerCase().includes(query);
+   if(!person.hidden)count++;
+  }
+  $('count').textContent=count?count+' of '+people.length+' team members':'No matches. Try a different name or role.';
+ };
+}
+document.querySelectorAll('.badge img').forEach(img=>{
+ const failed=()=>img.hidden=true;
+ img.addEventListener('error',failed);
+ if(img.complete&&!img.naturalWidth)failed();
+});
