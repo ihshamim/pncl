@@ -43,9 +43,9 @@ modal.addEventListener('close',()=>panel.replaceChildren());
 const items=[
  ['Chest Printing','Placement prints for chest graphics, lettering and individual motifs.'],
  ['All Over Printing','Rotary and flatbed printing for repeat patterns across fabric.'],
- ['Embroidery','Multi-head stitching for logos, lettering and textured motifs.'],
- ['Garments','Knitwear production from cutting and sewing to embroidery, ironing and packing.'],
- ['Textile','Knitting, dyeing, washing, placement printing and all over printing.'],
+ ['Embroidery','39 embroidery heads handle lettering, logos and textured motifs.'],
+ ['Garments','CAD layout and automated spreading prepare fabric for cutting, sewing, pressing and packing.'],
+ ['Textile','Knitting, dyeing and finishing, with screen, digital and sublimation printing.'],
  ['Accessories','Trims, buttons and packaging for finished garments.'],
  ['Logistics','Shipment planning and international delivery.'],
  ['Retail','Fashion retail for local and international customers.'],
@@ -145,7 +145,7 @@ $('find').onclick=()=>{
  input.oninput=()=>{
   const list=$('results');
   list.replaceChildren();
-  const entries=[...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Production departments','work'],['Company profile · PDF · LEED','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),...items.map(([name,d],i)=>[name,'unit'+i,'capabilities.html#unit'+i,d])];
+  const entries=[['People · Careers · CV · HR · Jobs · Training','people','people.html'],['Environment · Climate · Emissions · Water · Safety','environment','environment.html'],['Production capacity · Cutting · Sewing · Washing · Dyeing','work','capabilities.html#capacity'],['Vision & values · history','about'],['Email · phone · factory address','contact'],...directory.map(n=>[n,'resources']),['Buyer questions · samples · minimums','resources'],['Production departments','work'],['Company profile · PDF','about'],['Buyer brief · quantity and delivery','brief'],['Contact · office hours and directions','contact'],['Resources · ERP and FAQ','resources'],...['Certifications','Memberships','Partners'].map((n,i)=>[n,'gallery','credentials.html?group='+i]),...items.map(([name,d],i)=>[name,'unit'+i,'capabilities.html#unit'+i,d])];
   entries.forEach(([name,id,action,extra])=>{
    if(!(name+' '+(extra||'')).toLowerCase().includes(input.value.trim().toLowerCase()))return;
    const a=document.createElement('a');
@@ -198,4 +198,22 @@ form.onsubmit=async e=>{
  }
 };
 
+}
+
+if($('switcher')){
+ const production=[
+  [['90,000','Cut panels','approx.'],['60,000','Basic garments','sewing'],['40,000','Casual garments','sewing'],['20,000','Fashion garments','sewing'],['100,000','Garments pressed','up to'],['1M','Embroidery stitches','39 heads']],
+  [['40','Knit fabric','tons'],['40','Dyeing','tons'],['10–15k','Garments washed','pieces'],['30','Stenter finishing','tons']]
+ ];
+ tabs('switcher',['Garments','Textiles'],index=>{
+  $('figures').innerHTML=production[index].map(([v,label,unit])=>'<div><span>'+label+'</span><strong>'+v+'</strong><span>'+unit+'</span></div>').join('');
+ });
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ const reveal=new IntersectionObserver(records=>records.forEach(({isIntersecting,target})=>{
+  if(!isIntersecting)return;
+  target.animate([{opacity:.35,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
+  reveal.unobserve(target);
+ }));
+ document.querySelectorAll('.columns>*,.stats>div,.ring,.flow>div').forEach(el=>reveal.observe(el));
 }

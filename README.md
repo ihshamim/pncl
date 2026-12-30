@@ -17,11 +17,15 @@ Press **/** to search, **←** and **→** to browse an open gallery and **Esc**
 
 ## Pages
 
-[Company](company.html) · [Capabilities](capabilities.html) · [Credentials](credentials.html) · [Resources](resources.html) · [Contact](contact.html) · [Buyer brief](brief.html)
+[Company](company.html) · [Environment](environment.html) · [People & careers](people.html) · [Capabilities](capabilities.html) · [Credentials](credentials.html) · [Resources](resources.html) · [Contact](contact.html) · [Buyer brief](brief.html)
 
 Search across pages, select a service, then review the order details before exporting. Old section links redirect to the corresponding pages.
 
 [Responsive preview](https://ihshamim.github.io/PN-Composite/preview.html) lets maintainers test each page from 320 to 1440 pixels.
+
+## Company sources
+
+Figures and contact details follow the [corporate site](https://www.pncomposite.net/). The [garment](https://www.pncomposite.net/garments) and [textile](https://www.pncomposite.net/textile) capacities describe separate operations. The [2030 target](https://www.pncomposite.net/environment) is a commitment. Applications go to the [company careers page](https://www.pncomposite.net/contact-6).
 
 ## Local preview
 
