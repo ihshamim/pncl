@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Responsive preview | P.N. Composite</title>
+<style>body{margin:0;background:#dfe8df;color:#133a32;font:16px Arial}header{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px}select{font:inherit;padding:8px;border-radius:12px}iframe{display:block;height:calc(100dvh - 96px);margin:auto;border:5px solid #173830;border-radius:18px;background:white}</style>
+<header><label>Viewport <select id="width"><option>320</option><option selected>390</option><option>768</option><option>1024</option><option>1440</option></select> px</label><label>Page <select id="route"><option value="index">Home</option><option>company</option><option>capabilities</option><option>credentials</option><option>resources</option><option>brief</option><option>contact</option></select></label><output></output></header>
+<iframe title="Responsive website" width="390" src="index.html"></iframe>
+<script>
+const frame=document.querySelector('iframe'),size=document.querySelector('#width'),route=document.querySelector('#route');
+size.onchange=()=>frame.width=size.value;
+route.onchange=()=>frame.src=route.value+'.html';
+function report(){
+ const root=frame.contentDocument?.documentElement;
+ if(root)document.querySelector('output').textContent=root.clientWidth+' px content · '+(root.scrollWidth>root.clientWidth?'Overflow':'Fits');
+}
+frame.onload=report;setInterval(report,500);
+</script></html>

@@ -5,3 +5,68 @@ section,footer{padding:85px var(--pad)}.split{display:grid;grid-template-columns
 @media(max-width:720px){.top{display:none}header{height:65px;gap:2px;padding:0 4vw}.brand{font-size:16px}.brand img{width:32px}.hero{padding-top:72px}.hero p{font-size:16px}h1{font-size:11.6vw}.controls{left:6vw}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.stats div:last-child{grid-column:span 2}.grid,.split{grid-template-columns:1fr}.frame{height:260px}section,footer{padding:54px var(--pad)}#directory,#tiles{grid-template-columns:repeat(2,1fr)}.cta,.row button,.outline{padding:13px 14px;font-size:13px}small{font-size:10px}dialog{padding:16px}.hero:before{background:#042b25bb}}
 @media(prefers-reduced-motion:no-preference){.intro,article,dialog[open],#tiles button{animation:rise .55s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(15px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Shared navigation and page layouts */
+html{--ink:#093c35;--lime:#d5f58d;--paper:#f8f8f2;--edge:#cedbd1}
+body,header{background:var(--paper)}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{box-shadow:0 3px 20px #042e2810;gap:12px}
+.skip{position:fixed;top:-100px;left:15px;z-index:20;background:white;padding:12px}.skip:focus{top:8px}
+:focus-visible{outline:3px solid #da8c37;outline-offset:3px}
+nav a{position:relative;font-weight:500}
+nav a:after{position:absolute;content:"";height:2px;background:#418264;bottom:-8px;left:0;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
+.hero{padding-block:clamp(88px,12vh,168px) 120px}
+.hero:before{background:linear-gradient(90deg,#042e28f7,#052c2699 50%,#082e2408),linear-gradient(transparent 50%,#021f1bba)}
+.meter{height:3px;background:#ffffff52;border-radius:4px;overflow:hidden}
+.meter:before{display:block;content:"";height:100%;background:var(--lime);width:var(--progress);transition:width .4s}
+.stats{background:#e6eee4}.stats div{border-left:1px solid #aac0b2;padding-left:2vw}
+.mast{padding:64px var(--pad);position:relative;isolation:isolate;background:#062e29;color:white;overflow:hidden}
+.mast img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent 15%,#000b);z-index:-1}
+.mast h1{font-size:clamp(42px,6.4vw,90px);margin-bottom:0;max-width:100%;overflow-wrap:anywhere}
+.mast small{color:var(--lime);line-height:1.6}.mast a:hover,footer a:hover,article a:hover,article button:hover,.hero .outline:hover{color:white;text-decoration:underline}
+section{padding-block:clamp(48px,6vw,95px)}.pale,.steps,#work,#brief{background:#edf2eb;color:var(--ink)}
+aside{padding:46px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:var(--lime)}
+aside h2{font-size:clamp(32px,4vw,54px);margin:0}
+.flow,.places{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.places{grid-template-columns:repeat(2,1fr)}
+.flow>div,.places>div,form,details,#directory a{padding:26px;border:1px solid var(--edge);border-radius:18px;background:#fff}
+.flow b{color:#517968}.flow h3{font-size:26px}.flow p{margin-bottom:0}
+article{min-height:380px;box-shadow:0 12px 25px #103d3410}
+article:after{background:linear-gradient(#041f1600,#041f16ed 70%)}
+article button,article a{font-size:14px;font-weight:bold;display:inline-block}article button{padding-right:18px}
+article:target{outline:4px solid #56966d;outline-offset:4px}
+.footnav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:24px}.footnav a{text-decoration:none}
+#brief small,#brief a{color:#21664a}#brief form{box-shadow:0 14px 46px #113e3410;font-size:14px;font-weight:600}
+#brief form .cta{background:var(--ink);color:white}
+#brief form button:not(.cta){color:var(--ink)!important;border-color:var(--edge)!important}
+#brief .row button{padding:12px 15px}
+#directory a{display:flex;align-items:center;justify-content:space-between}
+#directory a:hover,#results a:hover{background:#e1efdc;color:var(--ink)}
+details{margin-top:12px;padding:20px}details[open] summary{margin-bottom:12px}
+dialog{padding:30px;box-shadow:0 28px 110px #061e1880;max-height:90dvh}
+#close{position:sticky;top:0;background:#eef4eb;border-radius:50%;height:42px;width:42px;padding:0;line-height:1;z-index:1}
+dialog img.detail{height:clamp(140px,26vh,280px);object-fit:cover;border-radius:14px;margin-top:10px}
+dialog img:not(.detail){margin-bottom:16px}dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5ee;padding:20px;font:16px/1.7 Arial;border-radius:12px;max-height:50vh;overflow:auto}
+#results a{padding:14px;border-radius:8px}#tiles button{padding:16px}
+@media(max-width:1150px){.flow{grid-template-columns:repeat(2,1fr)}nav{gap:14px}header{font-size:13px;gap:6px}.brand{font-size:17px}}
+@media(max-width:1050px){nav.show{gap:10px;align-items:stretch;max-height:75dvh;overflow:auto}nav a{padding:10px}nav a:after{bottom:0}#menu{font-weight:bold}.split{gap:4vw}}
+@media(max-width:720px){
+ .hero{padding-block:75px 112px}.hero:before{background:linear-gradient(95deg,#032921ed,#03292177),linear-gradient(transparent,#04282080)}
+ .meter{display:none}.controls{gap:10px}.controls span{min-width:0}
+ .mast{padding-block:46px}.mast small{letter-spacing:1.3px;gap:7px}.mast img{opacity:.66}
+ .flow,.places{grid-template-columns:1fr}.split{gap:24px}article{min-height:325px}
+ .stats div:last-child{grid-column:auto}.stats div{padding-left:10px}
+ dialog{padding:18px;width:95%;max-width:95%;border-radius:18px}
+ #directory{gap:10px}#directory a{padding:14px;font-size:14px}
+ #brief form{padding:18px}.footnav{gap:14px}footer{font-size:14px}
+ .row button{min-height:44px}.brand{font-size:16px}header{gap:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mast h1,nav.show,details[open],.split>div,.flow>div{animation:rise .42s ease-out both}
+ article:nth-child(3n+2){animation-delay:60ms}article:nth-child(3n){animation-delay:120ms}
+ dialog[open]::backdrop{animation:shade .2s ease-out}
+ @keyframes shade{from{opacity:0}}
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+}
